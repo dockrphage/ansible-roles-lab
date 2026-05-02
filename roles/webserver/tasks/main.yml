@@ -1,0 +1,47 @@
+---
+- name: Install Nginx
+  package:
+    name: nginx
+    state: present
+
+- name: Create website directory
+  file:
+    path: /var/www/{{ website_name }}
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+
+- name: Copy website template
+  template:
+    src: index.html.j2
+    dest: /var/www/{{ website_name }}/index.html
+    owner: www-data
+    group: www-data
+    mode: '0644'
+
+- name: Configure Nginx site
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites-available/{{ website_name }}
+  notify: restart nginx
+
+- name: Enable site
+  file:
+    src: /etc/nginx/sites-available/{{ website_name }}
+    dest: /etc/nginx/sites-enabled/{{ website_name }}
+    state: link
+  notify: restart nginx
+
+- name: Ensure Nginx is running
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: Configure firewall
+  ufw:
+    rule: allow
+    port: '{{ nginx_port }}'
+    proto: tcp
+  when: ansible_facts['os_family'] == "Debian"

@@ -1,0 +1,48 @@
+---
+- name: Install PostgreSQL
+  package:
+    name:
+      - postgresql
+      - postgresql-contrib
+      - python3-psycopg2
+    state: present
+
+- name: Ensure PostgreSQL is running
+  service:
+    name: postgresql
+    state: started
+    enabled: yes
+
+- name: Create application database
+  postgresql_db:
+    name: "{{ db_name }}"
+    state: present
+  become_user: postgres
+
+- name: Create database user
+  postgresql_user:
+    name: "{{ db_user }}"
+    password: "{{ db_password }}"
+    db: "{{ db_name }}"
+    priv: ALL
+    state: present
+  become_user: postgres
+
+- name: Configure PostgreSQL to listen on all interfaces
+  lineinfile:
+    path: /etc/postgresql/*/main/postgresql.conf
+    regexp: "^listen_addresses"
+    line: "listen_addresses = '*'"
+  notify: restart postgresql
+
+- name: Configure client authentication
+  copy:
+    dest: /etc/postgresql/*/main/pg_hba.conf
+    content: |
+      local   all             all                                     peer
+      host    all             all             127.0.0.1/32            md5
+      host    {{ db_name }}   {{ db_user }}    0.0.0.0/0               md5
+    owner: postgres
+    group: postgres
+    mode: '0640'
+  notify: restart postgresql

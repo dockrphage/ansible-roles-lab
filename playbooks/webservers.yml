@@ -1,0 +1,9 @@
+---
+- name: Configure Web Servers
+  hosts: webservers
+  roles:
+    - common
+    - webserver
+  vars:
+    website_name: "ansible-demo-site"
+    nginx_port: 8080

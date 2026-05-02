@@ -1,0 +1,11 @@
+server {
+    listen {{ nginx_port }};
+    server_name {{ ansible_default_ipv4.address }};
+    
+    root /var/www/{{ website_name }};
+    index index.html;
+    
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

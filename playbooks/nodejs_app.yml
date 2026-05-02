@@ -1,0 +1,12 @@
+---
+- name: Setup Node.js Application
+  hosts: webservers
+  roles:
+    - common
+    - geerlingguy.nodejs
+    - webserver
+  vars:
+    nodejs_version: "14.x"
+    nodejs_npm_packages:
+      - name: pm2
+      - name: http-server

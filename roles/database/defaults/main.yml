@@ -1,0 +1,4 @@
+---
+db_name: myapp_db
+db_user: myapp_user
+db_password: SecurePass123

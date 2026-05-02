@@ -1,0 +1,11 @@
+---
+common_packages:
+  - curl
+  - wget
+  - vim
+  - htop
+  - git
+  - tree
+
+timezone: UTC
+common_user: deployer

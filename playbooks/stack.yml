@@ -1,0 +1,8 @@
+---
+- name: Deploy Complete Stack
+  hosts: all
+  roles:
+    - complete_stack
+  vars:
+    website_name: "full-stack-app"
+    nginx_port: 8080

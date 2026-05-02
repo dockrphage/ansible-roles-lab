@@ -1,0 +1,9 @@
+---
+dependencies:
+  - role: common
+  - role: webserver
+  - role: database
+    vars:
+      db_name: "stack_db"
+      db_user: "stack_user"
+      db_password: "stack_pass"

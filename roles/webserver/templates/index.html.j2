@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ website_name }}</title>
+</head>
+<body>
+    <h1>Welcome to {{ website_name }}</h1>
+    <p>Managed by Ansible Role</p>
+    <p>Server: {{ ansible_hostname }}</p>
+    <p>Deployed: {{ ansible_date_time.iso8601 }}</p>
+</body>
+</html>

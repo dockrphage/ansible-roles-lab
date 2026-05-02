@@ -1,0 +1,22 @@
+---
+galaxy_info:
+  author: your_name
+  description: Production-ready Nginx role
+  company: Your Company
+  license: MIT
+  min_ansible_version: 2.9
+  platforms:
+    - name: Ubuntu
+      versions:
+        - focal
+        - bionic
+    - name: Debian
+      versions:
+        - buster
+        - stretch
+  galaxy_tags:
+    - web
+    - nginx
+    - reverse_proxy
+
+dependencies: []

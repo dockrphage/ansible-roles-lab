@@ -1,0 +1,25 @@
+---
+- name: Full Infrastructure Setup
+  hosts: all
+  roles:
+    - common
+  vars:
+    timezone: America/New_York
+    common_user: ansible-admin
+
+- name: Web Server Configuration
+  hosts: webservers
+  roles:
+    - webserver
+  vars:
+    website_name: "production-site"
+    nginx_port: 80
+
+- name: Database Server Configuration
+  hosts: databases
+  roles:
+    - database
+  vars:
+    db_name: "production_db"
+    db_user: "prod_user"
+    db_password: "{{ vault_db_password }}"  # Can use Ansible Vault
